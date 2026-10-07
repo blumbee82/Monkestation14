@@ -1,0 +1,4 @@
+- type: traitCategory
+  id: SignatureTraits
+  name: trait-category-signature
+  maxTraitPoints: 1
