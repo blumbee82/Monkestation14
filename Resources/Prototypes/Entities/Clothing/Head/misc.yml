@@ -39,6 +39,7 @@
     - Hair
     - HeadTop
     - HeadSide
+  - type: PlasmaUnfit #Omustation
 
 - type: entity
   parent: ClothingHeadBase
@@ -77,16 +78,13 @@
     autoRot: true
     color: "#cc6600"
     netsync: false
-  - type: ItemSlots
-    slots:
-      cell_slot:
-        name: power-cell-slot-component-slot-name-default
   - type: HideLayerClothing
     slots:
     - Hair
     - HeadTop
     - HeadSide
     - FacialHair
+  - type: PlasmaUnfit #Omustation
 
 - type: entity
   parent: ClothingHeadBase
@@ -133,6 +131,7 @@
     - HeadTop
     - HeadSide
     - FacialHair
+  - type: PlasmaUnfit #Omustation
 
 - type: entity
   parent: ClothingHeadBase
@@ -151,6 +150,7 @@
     - Hair
     - HeadTop
     - HeadSide
+  - type: PlasmaUnfit #Omustation
 
 - type: entity
   parent: ClothingHeadBase
@@ -285,6 +285,7 @@
     - HeadTop
     - HeadSide
     - FacialHair
+  - type: PlasmaUnfit #Omustation
 
 - type: entity
   parent: ClothingHeadBase
@@ -302,6 +303,7 @@
     - HeadTop
     - HeadSide
     - FacialHair
+  - type: PlasmaUnfit #Omustation
 
 - type: entity
   parent: Clothing

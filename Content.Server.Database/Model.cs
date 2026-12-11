@@ -68,6 +68,10 @@ namespace Content.Server.Database
         public DbSet<PollVote> PollVotes { get; set; } = default!;
         public DbSet<PollSeen> PollSeen { get; set; } = default!;
 
+        // Monkestation Begin
+        public DbSet<MonkestationRoleTimeExemption> MonkestationRoleTimeExemptions { get; set; } = default!;
+        // Monkestation End
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.Entity<Preference>()
@@ -85,6 +89,16 @@ namespace Content.Server.Database
             modelBuilder.Entity<Trait>()
                 .HasIndex(p => new { HumanoidProfileId = p.ProfileId, p.TraitName })
                 .IsUnique();
+
+            // Omu start
+            modelBuilder.Entity<JobAlternateTitle>()
+                .HasIndex(p => new { HumanoidProfileId = p.ProfileId, p.JobName })
+                .IsUnique();
+            modelBuilder.Entity<PlayerJobPriority>()
+                .HasIndex(p => new { p.PreferenceId, p.JobName })
+                .IsUnique();
+
+            // Omu end
 
             modelBuilder.Entity<ProfileRoleLoadout>()
                 .HasOne(e => e.Profile)
@@ -168,8 +182,9 @@ namespace Content.Server.Database
 
             // Ban exemption can't have flags 0 since that wouldn't exempt anything.
             // The row should be removed if setting to 0.
-            modelBuilder.Entity<ServerBanExemption>().ToTable(t =>
-                t.HasCheckConstraint("FlagsNotZero", "flags != 0"));
+            modelBuilder.Entity<ServerBanExemption>()
+                .ToTable(t =>
+                    t.HasCheckConstraint("FlagsNotZero", "flags != 0"));
 
             modelBuilder.Entity<Player>()
                 .HasIndex(p => p.UserId)
@@ -281,9 +296,10 @@ namespace Content.Server.Database
                 .OnDelete(DeleteBehavior.SetNull);
 
             // A message cannot be "dismissed" without also being "seen".
-            modelBuilder.Entity<AdminMessage>().ToTable(t =>
-                t.HasCheckConstraint("NotDismissedAndSeen",
-                    "NOT dismissed OR seen"));
+            modelBuilder.Entity<AdminMessage>()
+                .ToTable(t =>
+                    t.HasCheckConstraint("NotDismissedAndSeen",
+                        "NOT dismissed OR seen"));
 
             modelBuilder.Entity<RoleWhitelist>()
                 .HasOne(w => w.Player)
@@ -423,6 +439,11 @@ namespace Content.Server.Database
             modelBuilder.Entity<PollSeen>()
                 .HasIndex(s => new { s.PollId, s.PlayerUserId })
                 .IsUnique();
+
+            // Monkestation Begin
+            modelBuilder.Entity<MonkestationRoleTimeExemption>()
+                .HasIndex(e => e.UserId);
+            // Monkestation End
         }
 
         public virtual IQueryable<AdminLog> SearchLogs(IQueryable<AdminLog> query, string searchText)
@@ -446,6 +467,7 @@ namespace Content.Server.Database
         public string AdminOOCColor { get; set; } = null!;
         public List<string> ConstructionFavorites { get; set; } = new();
         public List<Profile> Profiles { get; } = new();
+        public List<PlayerJobPriority> JobPriorities { get; } = new(); // Omu
     }
 
     public class Profile
@@ -472,10 +494,13 @@ namespace Content.Server.Database
         public List<Job> Jobs { get; } = new();
         public List<Antag> Antags { get; } = new();
         public List<Trait> Traits { get; } = new();
+        public List<JobAlternateTitle> JobAlternateTitles { get; } = new(); // Omu
 
         public List<ProfileRoleLoadout> Loadouts { get; } = new();
 
         [Column("pref_unavailable")] public DbPreferenceUnavailableMode PreferenceUnavailable { get; set; }
+        public bool Active { get; set; } // Omu
+        public int Position { get; set; } // Omu
 
         public int PreferenceId { get; set; }
         public Preference Preference { get; set; } = null!;
@@ -517,6 +542,27 @@ namespace Content.Server.Database
 
         public string TraitName { get; set; } = null!;
     }
+
+    // Omu start
+    public class JobAlternateTitle
+    {
+        public int Id { get; set; }
+        public Profile Profile { get; set; } = null!;
+        public int ProfileId { get; set; }
+
+        public string JobName { get; set; } = null!;
+        public string AlternateTitle { get; set; } = null!;
+    }    
+    public class PlayerJobPriority
+    {
+        public int Id { get; set; }
+        public Preference Preference { get; set; } = null!;
+        public int PreferenceId { get; set; }
+
+        public string JobName { get; set; } = null!;
+        public DbJobPriority Priority { get; set; }
+    }
+    // Omu end
 
     #region Loadouts
 
@@ -886,6 +932,7 @@ namespace Content.Server.Database
         Whitelist = 1,
         Full = 2,
         Panic = 3,
+
         /*
          * If baby jail is removed, please reserve this value for as long as can reasonably be done to prevent causing ambiguity in connection denial reasons.
          * Reservation by commenting out the value is likely sufficient for this purpose, but may impact projects which depend on SS14 like SS14.Admin.
@@ -893,8 +940,10 @@ namespace Content.Server.Database
          * Edit: It has
          */
         BabyJail = 4,
+
         /// Results from rejected connections with external API checking tools
         IPChecks = 5,
+
         /// Results from rejected connections who are authenticated but have no modern hwid associated with them.
         NoHwid = 6
     }
@@ -969,7 +1018,8 @@ namespace Content.Server.Database
     [Index(nameof(PlayerUserId))]
     public class AdminNote : IAdminRemarksCommon
     {
-        [Required, Key, DatabaseGenerated(DatabaseGeneratedOption.Identity)] public int Id { get; set; }
+        [Required, Key, DatabaseGenerated(DatabaseGeneratedOption.Identity)]
+        public int Id { get; set; }
 
         [ForeignKey("Round")] public int? RoundId { get; set; }
         public Round? Round { get; set; }
@@ -1003,7 +1053,8 @@ namespace Content.Server.Database
     [Index(nameof(PlayerUserId))]
     public class AdminWatchlist : IAdminRemarksCommon
     {
-        [Required, Key, DatabaseGenerated(DatabaseGeneratedOption.Identity)] public int Id { get; set; }
+        [Required, Key, DatabaseGenerated(DatabaseGeneratedOption.Identity)]
+        public int Id { get; set; }
 
         [ForeignKey("Round")] public int? RoundId { get; set; }
         public Round? Round { get; set; }
@@ -1034,13 +1085,15 @@ namespace Content.Server.Database
     [Index(nameof(PlayerUserId))]
     public class AdminMessage : IAdminRemarksCommon
     {
-        [Required, Key, DatabaseGenerated(DatabaseGeneratedOption.Identity)] public int Id { get; set; }
+        [Required, Key, DatabaseGenerated(DatabaseGeneratedOption.Identity)]
+        public int Id { get; set; }
 
         [ForeignKey("Round")] public int? RoundId { get; set; }
         public Round? Round { get; set; }
 
         [ForeignKey("Player")]
         public Guid? PlayerUserId { get; set; }
+
         public Player? Player { get; set; }
         [Required] public TimeSpan PlaytimeAtNote { get; set; }
 
@@ -1078,6 +1131,7 @@ namespace Content.Server.Database
     {
         [Required, ForeignKey("Player")]
         public Guid PlayerUserId { get; set; }
+
         public Player Player { get; set; } = default!;
 
         [Required]
@@ -1193,4 +1247,29 @@ namespace Content.Server.Database
         /// </summary>
         public float Score { get; set; }
     }
+
+    // Begin Monkestation
+    /// <summary>
+    /// Exemptions for play time for a role for a player
+    /// </summary>
+    public class MonkestationRoleTimeExemption
+    {
+        public int Id { get; set; }
+
+        /// <summary>
+        /// What type of role is being exempted. For example <c>Job</c> or <c>Antag</c>.
+        /// </summary>
+        public required string RoleType { get; set; }
+
+        /// <summary>
+        /// The ID of the role being exempted. This is probably something like a prototype.
+        /// </summary>
+        public required string RoleId { get; set; }
+
+        /// <summary>
+        /// The userid this exemption applies to
+        /// </summary>
+        public required Guid UserId { get; set; }
+    }
+    // End Monkestation
 }

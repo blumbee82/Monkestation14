@@ -10,8 +10,7 @@ using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 using Content.Server.Administration.Logs;
-using Content.Server.Administration.Managers;
-using Content.Shared._RMC14.LinkAccount;
+using Content.Shared._Omu.Preferences;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Construction.Prototypes;
 using Content.Shared.Database;
@@ -52,6 +51,7 @@ namespace Content.Server.Database
                 .Include(p => p.Profiles).ThenInclude(h => h.Jobs)
                 .Include(p => p.Profiles).ThenInclude(h => h.Antags)
                 .Include(p => p.Profiles).ThenInclude(h => h.Traits)
+                .Include(p => p.Profiles).ThenInclude(h => h.JobAlternateTitles) // Omu
                 .Include(p => p.Profiles)
                     .ThenInclude(h => h.Loadouts)
                     .ThenInclude(l => l.Groups)
@@ -108,6 +108,7 @@ namespace Content.Server.Database
                 .Include(p => p.Jobs)
                 .Include(p => p.Antags)
                 .Include(p => p.Traits)
+                .Include(p => p.JobAlternateTitles) // Omu
                 .Include(p => p.Loadouts)
                     .ThenInclude(l => l.Groups)
                     .ThenInclude(group => group.Loadouts)
@@ -122,6 +123,7 @@ namespace Content.Server.Database
                     .Include(p => p.Profiles)
                     .SingleAsync(p => p.UserId == userId.UserId);
 
+                newProfile.Position = prefs.Profiles.Select(p => p.Position).DefaultIfEmpty(-1).Max() + 1; // Omu
                 prefs.Profiles.Add(newProfile);
             }
 
@@ -147,6 +149,7 @@ namespace Content.Server.Database
             await using var db = await GetDb();
 
             var profile = ConvertProfiles((HumanoidCharacterProfile) defaultProfile, 0);
+            profile.Active = true; // Omu
             var prefs = new Preference
             {
                 UserId = userId.UserId,
@@ -156,6 +159,16 @@ namespace Content.Server.Database
             };
 
             prefs.Profiles.Add(profile);
+            // Omu start
+            foreach (var (job, priority) in ((HumanoidCharacterProfile) defaultProfile).JobPriorities)
+            {
+                prefs.JobPriorities.Add(new PlayerJobPriority
+                {
+                    JobName = job.Id,
+                    Priority = (DbJobPriority) priority,
+                });
+            }
+            // Omu end
 
             db.DbContext.Preference.Add(prefs);
 
@@ -206,11 +219,75 @@ namespace Content.Server.Database
             prefs.SelectedCharacterSlot = newSlot;
         }
 
+        // Omu start
+        public async Task<CharacterQueueState?> GetCharacterQueueAsync(NetUserId userId, CancellationToken cancel)
+        {
+            await using var db = await GetDb(cancel);
+
+            var prefs = await db.DbContext.Preference
+                .Include(p => p.JobPriorities)
+                .SingleOrDefaultAsync(p => p.UserId == userId.UserId, cancel);
+
+            if (prefs is null)
+                return null;
+
+            var slots = await db.DbContext.Profile
+                .Where(p => p.PreferenceId == prefs.Id)
+                .OrderBy(p => p.Position)
+                .ThenBy(p => p.Slot)
+                .Select(p => new { p.Slot, p.Active })
+                .ToListAsync(cancel);
+
+            var priorities = prefs.JobPriorities.ToDictionary(
+                p => new ProtoId<JobPrototype>(p.JobName),
+                p => (JobPriority) p.Priority);
+
+            return new CharacterQueueState(
+                priorities,
+                slots.Where(s => s.Active).Select(s => s.Slot).ToHashSet(),
+                slots.Select(s => s.Slot).ToList());
+        }
+
+        public async Task SaveCharacterQueueAsync(NetUserId userId, CharacterQueueState queue)
+        {
+            await using var db = await GetDb();
+
+            var prefs = await db.DbContext.Preference
+                .Include(p => p.JobPriorities)
+                .Include(p => p.Profiles)
+                .SingleAsync(p => p.UserId == userId.UserId);
+
+            prefs.JobPriorities.Clear();
+            foreach (var (job, priority) in queue.JobPriorities)
+            {
+                prefs.JobPriorities.Add(new PlayerJobPriority
+                {
+                    JobName = job.Id,
+                    Priority = (DbJobPriority) priority,
+                });
+            }
+
+            foreach (var profile in prefs.Profiles)
+            {
+                var position = queue.Order.IndexOf(profile.Slot);
+                profile.Active = queue.ActiveSlots.Contains(profile.Slot);
+                profile.Position = position >= 0 ? position : queue.Order.Count + profile.Slot;
+            }
+
+            await db.DbContext.SaveChangesAsync();
+        }
+        // Omu end
+
         private static HumanoidCharacterProfile ConvertProfiles(Profile profile)
         {
             var jobs = profile.Jobs.ToDictionary(j => new ProtoId<JobPrototype>(j.JobName), j => (JobPriority) j.Priority);
             var antags = profile.Antags.Select(a => new ProtoId<AntagPrototype>(a.AntagName));
             var traits = profile.Traits.Select(t => new ProtoId<TraitPrototype>(t.TraitName));
+            // Omu start
+            var jobAlternateTitles = profile.JobAlternateTitles.ToDictionary(
+                t => new ProtoId<JobPrototype>(t.JobName),
+                t => t.AlternateTitle);
+            // Omu end
 
             var sex = Sex.Male;
             if (Enum.TryParse<Sex>(profile.Sex, true, out var sexVal))
@@ -285,6 +362,7 @@ namespace Content.Server.Database
                 ),
                 spawnPriority,
                 jobs,
+                jobAlternateTitles, // Omu
                 (PreferenceUnavailableMode) profile.PreferenceUnavailable,
                 antags.ToHashSet(),
                 traits.ToHashSet(),
@@ -341,6 +419,14 @@ namespace Content.Server.Database
                 humanoid.TraitPreferences
                         .Select(t => new Trait { TraitName = t })
             );
+
+            // Omu start
+            profile.JobAlternateTitles.Clear();
+            profile.JobAlternateTitles.AddRange(
+                humanoid.JobAlternateTitles
+                    .Select(t => new JobAlternateTitle { JobName = t.Key, AlternateTitle = t.Value })
+            );
+            // Omu end
 
             profile.BarkVoice = humanoid.BarkVoice; // Goob Station - Barks
 
@@ -585,6 +671,34 @@ namespace Content.Server.Database
 
             await db.DbContext.SaveChangesAsync();
         }
+
+        // Monkestation start
+        public async Task<List<MonkestationRoleTimeExemption>> GetRoleTimeExemptions(Guid player, CancellationToken cancel)
+        {
+            await using var db = await GetDb(cancel);
+
+            return await db.DbContext.MonkestationRoleTimeExemptions
+                .Where(r => r.UserId == player)
+                .ToListAsync(cancel);
+        }
+
+        public async Task<List<MonkestationRoleTimeExemption>> GetRoleTimeExemptions(Guid player)
+        {
+            await using var db = await GetDb();
+
+            return await db.DbContext.MonkestationRoleTimeExemptions
+                .Where(r => r.UserId == player)
+                .ToListAsync();
+        }
+
+        public async Task SetRoleTimeExemptions(NetUserId userId, List<MonkestationRoleTimeExemption> data)
+        {
+            await using var db = await GetDb();
+            await db.DbContext.MonkestationRoleTimeExemptions.Where(r => r.UserId == userId).ExecuteDeleteAsync();
+            await db.DbContext.MonkestationRoleTimeExemptions.AddRangeAsync(data);
+            await db.DbContext.SaveChangesAsync();
+        }
+        // Monkestation end
 
         #endregion
 

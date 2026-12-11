@@ -36,6 +36,17 @@ public sealed partial class SlotDefinition
     public Vector2i StrippingWindowPos { get; private set; }
 
     [DataField("dependsOn")] public string? DependsOn { get; private set; }
+    // <Goob>
+    /// <summary>
+    /// Slots that must ALL be occupied
+    /// </summary>
+    [DataField] public string[]? DependsOnAll { get; private set; }
+
+    /// <summary>
+    /// At least one of these slots must be occupied
+    /// </summary>
+    [DataField] public string[]? DependsOnAny { get; private set; }
+    // </Goob>
 
     [DataField("dependsOnComponents")] public ComponentRegistry? DependsOnComponents { get; private set; }
 
@@ -62,4 +73,11 @@ public sealed partial class SlotDefinition
     ///     Entity blacklist for CanEquip checks.
     /// </summary>
     [DataField("blacklist")] public EntityWhitelist? Blacklist = null;
+
+    // Omu Fields
+    /// <summary>
+    ///     Whether or not items should be deleted on loadout spawn if they don't match the whitelist (if there is one)
+    /// </summary>
+    [DataField("deleteOnWhitelistFail")] public bool DeleteOnWhitelistFail = true;
+    // End Omu
 }

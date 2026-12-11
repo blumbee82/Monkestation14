@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
+using Content.Server._Monkestation.Administration.Managers;
 using Content.Server.Administration;
 using Content.Server.Administration.Managers;
 using Content.Server.Afk;
@@ -35,10 +36,11 @@ public sealed class PlayTimeTrackingSystem : EntitySystem
     [Dependency] private readonly IAfkManager _afk = default!;
     [Dependency] private readonly IConfigurationManager _cfg = default!;
     [Dependency] private readonly IPlayerManager _playerManager = default!;
-    [Dependency] private readonly IServerPreferencesManager _preferencesManager = default!;
     [Dependency] private readonly IPrototypeManager _prototypes = default!;
     [Dependency] private readonly SharedRoleSystem _roles = default!;
     [Dependency] private readonly PlayTimeTrackingManager _tracking = default!;
+
+    [Dependency] private readonly RoleTimeExemptionManager _exemptionManager = default!; // Monkestation edit
 
     public override void Initialize()
     {
@@ -239,11 +241,20 @@ public sealed class PlayTimeTrackingSystem : EntitySystem
     /// </summary>
     /// <param name="player">The player.</param>
     /// <param name="job">A list of role prototype IDs</param>
+    /// <param name="profile">The character, if any</param> // Omu
     /// <returns>Returns true if all requirements were met or there were no requirements.</returns>
-    public bool IsAllowed(ICommonSession player, ProtoId<JobPrototype> job)
+    public bool IsAllowed(ICommonSession player, ProtoId<JobPrototype> job, // Omu
+        HumanoidCharacterProfile? profile = null) // Omu
     {
         if (!_cfg.GetCVar(CCVars.GameRoleTimers))
             return true;
+
+        // Monkestation start
+        if (_exemptionManager.IsExemptFor(player, job))
+        {
+            return true;
+        }
+        // Monkestation end
 
         if (!_tracking.TryGetTrackerTimes(player, out var playTimes))
         {
@@ -258,8 +269,7 @@ public sealed class PlayTimeTrackingSystem : EntitySystem
             out _,
             EntityManager,
             _prototypes,
-            (HumanoidCharacterProfile?)
-            _preferencesManager.GetPreferences(player.UserId).SelectedCharacter);
+            profile); // Omu
     }
 
     /// <summary>
@@ -267,11 +277,20 @@ public sealed class PlayTimeTrackingSystem : EntitySystem
     /// </summary>
     /// <param name="player">The player.</param>
     /// <param name="antag">A list of role prototype IDs</param>
+    /// <param name="profile">The character, if any</param> // Omu
     /// <returns>Returns true if all requirements were met or there were no requirements.</returns>
-    public bool IsAllowed(ICommonSession player, ProtoId<AntagPrototype> antag)
+    public bool IsAllowed(ICommonSession player, ProtoId<AntagPrototype> antag, // Omu
+        HumanoidCharacterProfile? profile = null) // Omu
     {
         if (!_cfg.GetCVar(CCVars.GameRoleTimers))
             return true;
+
+        // Monkestation start
+        if (_exemptionManager.IsExemptFor(player, antag))
+        {
+            return true;
+        }
+        // Monkestation end
 
         if (!_tracking.TryGetTrackerTimes(player, out var playTimes))
         {
@@ -286,8 +305,7 @@ public sealed class PlayTimeTrackingSystem : EntitySystem
             out _,
             EntityManager,
             _prototypes,
-            (HumanoidCharacterProfile?)
-            _preferencesManager.GetPreferences(player.UserId).SelectedCharacter);
+            profile); // Omu
     }
 
     public HashSet<ProtoId<JobPrototype>> GetDisallowedJobs(ICommonSession player)
@@ -304,7 +322,13 @@ public sealed class PlayTimeTrackingSystem : EntitySystem
 
         foreach (var job in _prototypes.EnumeratePrototypes<JobPrototype>())
         {
-            if (JobRequirements.TryRequirementsMet(job, playTimes, out _, EntityManager, _prototypes, (HumanoidCharacterProfile?) _preferencesManager.GetPreferences(player.UserId).SelectedCharacter))
+            // Monkestation start
+            if (_exemptionManager.IsExemptFor(player, (ProtoId<JobPrototype>) job.ID))
+            {
+                continue;
+            }
+            // Monkestation end
+            if (!JobRequirements.TryRequirementsMet(job, playTimes, out _, EntityManager, _prototypes, null)) // Omu
                 roles.Add(job.ID);
         }
 
@@ -326,8 +350,14 @@ public sealed class PlayTimeTrackingSystem : EntitySystem
 
         for (var i = 0; i < jobs.Count; i++)
         {
+            // Monkestation start
+            if (_exemptionManager.IsExemptFor(player, jobs[i]))
+            {
+                continue;
+            }
+            // Monkestation end
             if (_prototypes.Resolve(jobs[i], out var job)
-                && JobRequirements.TryRequirementsMet(job, playTimes, out _, EntityManager, _prototypes, (HumanoidCharacterProfile?) _preferencesManager.GetPreferences(userId).SelectedCharacter))
+                && JobRequirements.TryRequirementsMet(job, playTimes, out _, EntityManager, _prototypes, null)) // Omu
             {
                 continue;
             }

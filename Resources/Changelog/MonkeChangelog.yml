@@ -1,0 +1,303 @@
+﻿Entries:
+- author: adamsong
+  changes:
+  - message: Added role exemption panel
+    type: Add
+  id: 1
+  time: '2026-06-09T23:14:00.0000000+00:00'
+  url: https://github.com/Monkestation/BoomerStation14/pull/15
+- author: Skarlet
+  changes:
+  - message: Added server rules to the guidebook
+    type: Add
+  id: 2
+  time: '2026-06-13T18:42:00.0000000+00:00'
+  url: https://github.com/Monkestation/BoomerStation14/pull/17
+- author: Gboster-0
+  changes:
+  - message: Changed the orbit menu to be nicer to use
+    type: Tweak
+  id: 3
+  time: '2026-06-19T12:08:00.0000000+00:00'
+  url: https://github.com/Monkestation/BoomerStation14/pull/19
+- author: adamsong
+  changes:
+  - message: Small bugfix on the orbit menu
+    type: Tweak
+  id: 4
+  time: '2026-06-20T21:54:00.0000000+00:00'
+  url: https://github.com/Monkestation/BoomerStation14/pull/22
+- author: AitorLogedo
+  changes:
+  - message: Slimepeople can now passively slurp up puddles, and clean dirt and footprints
+      off the floor while barefoot, feeding off what they absorb. They also stop leaving
+      their own footprints while doing it. Toggle it with an action.
+    type: Tweak
+  id: 5
+  time: '2026-07-13T20:01:00.0000000+00:00'
+  url: https://github.com/Monkestation/BoomerStation14/pull/24
+- author: adamsong
+  changes:
+  - message: Added a bunch of lobby music!
+    type: Tweak
+  id: 6
+  time: '2026-06-30T02:43:00.0000000+00:00'
+  url: https://github.com/Monkestation/BoomerStation14/pull/33
+- author: UnidentifiedSubstance
+  changes:
+  - message: Most missing spaces and spelling mistakes in rules. most...
+    type: Fix
+  id: 7
+  time: '2026-07-13T20:01:00.0000000+00:00'
+  url: https://github.com/Monkestation/BoomerStation14/pull/45
+- author: adamsong
+  changes:
+  - message: Add support for announcer randomization
+    type: Add
+  id: 8
+  time: '2026-07-11T21:08:00.0000000+00:00'
+  url: https://github.com/Monkestation/BoomerStation14/pull/47
+- author: Skarlet
+  changes:
+  - message: New, randomized announcer now color the station's radio!
+    type: Add
+  id: 8
+  time: '2026-07-16T13:45:00.0000000+00:00'
+  url: https://github.com/Monkestation/BoomerStation14/pull/52
+- author: adamsong
+  changes:
+  - message: Removed the ability for non admins to use fuckrules
+    type: Remove
+  id: 9
+  time: '2026-07-18T14:12:00.0000000+00:00'
+  url: https://github.com/Monkestation/BoomerStation14/pull/61
+- author: Sif
+  changes:
+  - message: Flashlights and most handheld lights no longer need batteries to work.
+    type: Tweak
+  - message: Holoprojectors now work like in SS13. You place holograms form a limited
+      pool and can pick them back up, or wipe them all by using the projector in hand.
+      No more powercell.
+    type: Tweak
+  id: 10
+  time: '2026-07-18T13:50:00.0000000+00:00'
+  url: https://github.com/Monkestation/BoomerStation14/pull/62
+- author: AitorLogedo
+  changes:
+  - message: Nukie operatives can now hear station announcements.
+    type: Tweak
+  id: 11
+  time: '2026-07-18T13:50:00.0000000+00:00'
+  url: https://github.com/Monkestation/BoomerStation14/pull/68
+- author: Blumbee
+  changes:
+  - message: Guidebook now contains Spacelaw, Crime List
+    type: Add
+  id: 12
+  time: '2026-08-18T19:32:00.0000000+00:00'
+  url: https://github.com/Monkestation/BoomerStation14/pull/70
+- author: adamsong
+  changes:
+  - message: Added status command to discord
+    type: Add
+  id: 13
+  time: '2026-07-27T13:02:00.0000000+00:00'
+  url: https://github.com/Monkestation/BoomerStation14/pull/72
+- author: Skarlet
+  changes:
+  - message: Ported Carpmosia's AI navmap overlay, which shows the station layout
+      without static
+    type: Add
+  id: 14
+  time: '2026-08-08T07:09:00.0000000+00:00'
+  url: https://github.com/Monkestation/BoomerStation14/pull/83
+- author: Skarlet
+  changes:
+  - message: Added the Duke of Ook to the game (plushie version)!
+    type: Add
+  id: 15
+  time: '2026-09-14T23:20:00.0000000+00:00'
+  url: https://github.com/Monkestation/BoomerStation14/pull/121
+- author: Blumbee
+  changes:
+  - message: The Lawbringer now has mode-indicator lighting
+    type: Add
+  - message: The Lawbringers mode colours got slightly tweaked
+    type: Tweak
+  id: 16
+  time: '2026-11-20T03:00:00.0000000+00:00'
+  url: https://github.com/Monkestation/Monkestation14/pull/3
+- author: Blumbee, dootythefrooty, asterisksoda, pceererthegreat
+  changes:
+  - message: MORTIS voice for IPCs, Synths
+    type: Add
+  - message: 'Added a new voice for characters: Breathy. (Hmhmhm.)'
+    type: Add
+  - message: Added Hydrakin voice to the selection, now Hydrakins (and Harpies) can
+      have their own voice! Yay!
+    type: Add
+  - message: 'Added a new voice for IPCs, Synths and Harpies: ST.'
+    type: Add
+  id: 16
+  time: '2026-11-20T03:00:00.0000000+00:00'
+  url: https://github.com/Monkestation/Monkestation14/pull/3
+- author: Blumbee
+  changes:
+  - message: 'PORT: Saving and Loading Hand Labeler Labels'
+    type: Add
+  id: 17
+  time: '2026-11-21T00:40:36Z'
+  url: https://github.com/Monkestation/Monkestation14/pull/5
+- author: SirCannonFodder
+  changes:
+  - message: Cyborgs no longer make noise when switching modules.
+    type: Tweak
+  id: 18
+  time: '2026-11-21T00:43:55Z'
+  url: https://github.com/Monkestation/Monkestation14/pull/11
+- author: nazulinnn
+  changes:
+  - message: Added Kerfo chassis options for the engineering, salvage, janitor, medical
+      and service cyborgs.
+    type: Add
+  - message: Added the syndicate service cyborg for admin-only spawn for now.
+    type: Add
+  id: 19
+  time: '2026-11-21T14:26:40Z'
+  url: https://github.com/Monkestation/Monkestation14/pull/14
+- author: Blumbee
+  changes:
+  - message: Kefurborgs now no longer error when moving
+    type: Fix
+  id: 20
+  time: '2026-11-22T16:12:53Z'
+  url: https://github.com/Monkestation/Monkestation14/pull/17
+- author: DuskTheSnep
+  changes:
+  - message: Added various colored medical masks to doctor loadouts. The dye smell
+      will wash out. Probably.
+    type: Add
+  id: 21
+  time: '2026-11-23T00:26:00Z'
+  url: https://github.com/Monkestation/Monkestation14/pull/18
+- author: adamsong
+  changes:
+  - message: Added multi character queueing
+    type: Add
+  id: 22
+  time: '2026-11-23T04:38:07Z'
+  url: https://github.com/Monkestation/Monkestation14/pull/19
+- author: Blumbee
+  changes:
+  - message: Cargo, Service and Engineering lathes now properly alert to new research.
+    type: Tweak
+  id: 23
+  time: '2026-11-29T04:19:57Z'
+  url: https://github.com/Monkestation/Monkestation14/pull/43
+- author: DuskTheSnep
+  changes:
+  - message: Resprited the EMT and Medical belts.
+    type: Tweak
+  id: 24
+  time: '2026-11-29T04:20:25Z'
+  url: https://github.com/Monkestation/Monkestation14/pull/42
+- author: Natch, Blumbee, adamsogm
+  changes:
+  - message: Jobs can now be given a cosmetic alternate title in the character editor.
+      It shows on your ID, PDA, the crew manifest and your arrival announcement.
+    type: Add
+  id: 25
+  time: '2026-11-29T04:19:01Z'
+  url: https://github.com/Monkestation/Monkestation14/pull/24
+- author: asterisksoda, Blumbee
+  changes:
+  - message: The Amber alert sound is now a different sound.
+    type: Tweak
+  id: 26
+  time: '2026-11-29T04:19:12Z'
+  url: https://github.com/Monkestation/Monkestation14/pull/36
+- author: iamlcarus, Jerulean, Thesia000, Petraea, Duuckie
+  changes:
+  - message: Cadets no longer start with an MK58 magazine.
+    type: Fix
+  - message: Positronic brains are no longer deleted by maxing out organ damage.
+    type: Fix
+  - message: Surgery to repair destroyed positronic brains.
+    type: Add
+  - message: Arachnid now only have one organ of each type
+    type: Fix
+  - message: Fixed incorrect name of Super Salvage Equipment research
+    type: Fix
+  - message: Energy guns can now melee again.
+    type: Fix
+  - message: The energy shotgun now self-recharges again.
+    type: Fix
+  id: 27
+  time: '2026-11-24T23:29:54Z'
+  url: https://github.com/Monkestation/Monkestation14/pull/23
+- author: Diggy
+  changes:
+  - message: Added two uniforms and a jacket to Cargo Technicians.
+    type: Add
+  - message: Added two uniforms for Quartermaster.
+    type: Add
+  - message: Added more outer clothing to the Blueshield Officer.
+    type: Add
+  - message: Added a jacket for Paramedic.
+    type: Add
+  - message: Added a new jacket for Brigmedic.
+    type: Add
+  - message: Added the parade uniform and new jackets for Head of Security and Head
+      of Personnel.
+    type: Add
+  - message: Added a new cloak and jacket to the Centdrobe.
+    type: Add
+  - message: Added a new cloak for the research director.
+    type: Add
+  id: 28
+  time: '2026-11-29T04:19:26Z'
+  url: https://github.com/Monkestation/Monkestation14/pull/38
+- author: DuskTheSnep
+  changes:
+  - message: Resprited the handheld crew monitor, syndicate crew monitor, and BSO's
+      command monitor.
+    type: Tweak
+  id: 29
+  time: '2026-11-29T04:19:36Z'
+  url: https://github.com/Monkestation/Monkestation14/pull/40
+- author: DuskTheSnep
+  changes:
+  - message: Resprited every bio suit, bio hood, and their associated lockers.
+    type: Tweak
+  id: 30
+  time: '2026-11-29T04:19:46Z'
+  url: https://github.com/Monkestation/Monkestation14/pull/41
+- author: NikVolkov, JustAdler
+  changes:
+  - message: Command, Security, AI, CentCom, and some antag headsets now chime when
+      transmitting over the radio. Pay attention!
+    type: Add
+  - message: Audio settings includes a radio chimes mute toggle.
+    type: Add
+  id: 31
+  time: '2026-11-21T14:26:28Z'
+  url: https://github.com/Monkestation/Monkestation14/pull/13
+- author: RadsammyT
+  changes:
+  - message: Salvage have been given their own pinpointers. They can be found in their
+      respective salvage lockers. They only lock onto an individual salvage ID, are
+      used for search-and-rescue operations, and reports on movement inactivity.
+    type: Add
+  id: 32
+  time: '2026-11-21T00:39:53Z'
+  url: https://github.com/Monkestation/Monkestation14/pull/4
+- author: Blumbee, Alkheemist
+  changes:
+  - message: Thanks to the latest in NT technologies, Plasmaman can now wear select
+      hats atop their helmets.
+    type: Add
+  id: 33
+  time: '2026-11-21T00:39:27Z'
+  url: https://github.com/Monkestation/Monkestation14/pull/2
+Name: Monkelog
+Order: -2
