@@ -66,16 +66,12 @@ public sealed partial class TraitRequirementsSelector : BoxContainer
             TraitsTitle.FontOverride = new VectorFont(fontResource, 14);
         }
 
-        var showGlobalPoints = _cfg.GetCVar(CCVars.TraitsGlobalPointsEnabled);
-        if (showGlobalPoints)
-            GlobalPointsCount.Text = trait.GlobalCost.ToString();
-
         if (trait.Cost != 0)
         {
             PointsCount.Text = trait.Cost.ToString();
             PointsCount.Visible = true;
         }
-        else if (!showGlobalPoints) // if neither category- nor global- points exist, we can remove this margin.
+        else
         {
             TraitsTitle.Margin = new Thickness(0, 0, 0, 0);
         }
