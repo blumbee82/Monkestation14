@@ -1104,6 +1104,7 @@
   loadouts:
   - BlueshieldOfficerOuterBlueshieldMantle
   - BlueshieldOfficerOuterBlueshieldMantleBlack # Omu
+  - BlueshieldOfficerOffcoat # Omu
   - BlueshieldOfficerEnsemble
 
 - type: loadoutGroup
@@ -1120,6 +1121,7 @@
   - JackBoots
   - BlackCowboyBoots
   - SnowjacksBso
+  - BSOAdvancedJackBoots #Omu
 
 - type: loadoutGroup
   id: BlueshieldOfficerJobTrinkets

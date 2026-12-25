@@ -412,5 +412,105 @@
   id: 45
   time: '2026-12-14T16:26:32Z'
   url: https://github.com/Monkestation/Monkestation14/pull/60
+- author: CliveOcelot, Blumbee, PhosphateWithManyOs, BramvanZijp
+  changes:
+  - message: BSOs webbings got a fresh lick of paint.
+    type: Tweak
+  - message: BSO IPC repair kit now comes with actual eye protection.
+    type: Tweak
+  - message: Chunky shoes for the BSO.
+    type: Add
+  - message: The blueshield officer's headset now comes with a custom encryption key,
+      gaining the security channel.
+    type: Add
+  id: 46
+  time: '2026-12-14T20:09:40Z'
+  url: https://github.com/Monkestation/Monkestation14/pull/50
+- author: feistyfedora
+  changes:
+  - message: Cyborg's can now choose a hat in their loadout.
+    type: Add
+  id: 47
+  time: '2026-12-14T20:11:22Z'
+  url: https://github.com/Monkestation/Monkestation14/pull/55
+- author: Natch, Alkheemist, Blumbee
+  changes:
+  - message: Added crewlets, little copies of a crew member that follow them around,
+      copy their habits and remember who treats them well.
+    type: Add
+  - message: Grinding a flesh anomaly core gives Parthenol, 10u of it makes a crewlet
+      grow out of someone. They also appear as a rare event.
+    type: Add
+  - message: Multiple fixes and tweaks to crewlets.
+    type: Fix
+  id: 48
+  time: '2026-12-14T20:36:58Z'
+  url: https://github.com/Monkestation/Monkestation14/pull/57
+- author: jellygato
+  changes:
+  - message: The Atomic Precision, a drink so strong it rewrites your existence, is
+      now available to be made.
+    type: Add
+  id: 49
+  time: '2026-12-19T15:01:32Z'
+  url: https://github.com/Monkestation/Monkestation14/pull/66
+- author: Cryptisy, Blumbee
+  changes:
+  - message: Added eight new off-coats for the departmental heads + BSO. Show off
+      your title in style!
+    type: Add
+  - message: Added one new off-coat for CCOs!
+    type: Add
+  - message: Timelocks for command clothing has been reduced
+    type: Tweak
+  id: 50
+  time: '2026-12-19T15:14:20Z'
+  url: https://github.com/Monkestation/Monkestation14/pull/68
+- author: Blumbee
+  changes:
+  - message: The coscult event now properly announces
+    type: Fix
+  id: 51
+  time: '2026-12-19T15:21:16Z'
+  url: https://github.com/Monkestation/Monkestation14/pull/69
+- author: adamsong
+  changes:
+  - message: Added a bunch of features from Goob! Look at their changelog for more
+      details!
+    type: Add
+  id: 52
+  time: '2026-12-19T16:10:56Z'
+  url: https://github.com/Monkestation/Monkestation14/pull/71
+- author: Holorain4312, PhantomDergwulf, Duuckie
+  changes:
+  - message: Security gains prybars. Find them at the local sectech!
+    type: Add
+  id: 53
+  time: '2026-12-19T18:01:34Z'
+  url: https://github.com/Monkestation/Monkestation14/pull/54
+- author: CliveOcelot
+  changes:
+  - message: Ported Cyan alert from Funky
+    type: Add
+  id: 54
+  time: '2026-12-19T18:23:21Z'
+  url: https://github.com/Monkestation/Monkestation14/pull/67
+- author: Blumbee, Duuckie
+  changes:
+  - message: The HoS's phoron guns (X-6 "Threadripper", X-8 "Station Sweeper", X-12
+      "Flamberge", X-18 "Ranought") are all ID-locked now.
+    type: Tweak
+  - message: The X-Series has lost some of its visual gold.
+    type: Tweak
+  id: 55
+  time: '2026-12-19T18:26:06Z'
+  url: https://github.com/Monkestation/Monkestation14/pull/70
+- author: adamsong
+  changes:
+  - message: Removed existing token shop items. Replacement solution is in progress.
+    type: Remove
+  id: 56
+  time: '2026-12-19T18:33:12Z'
+  url: https://github.com/Monkestation/Monkestation14/pull/72
 Name: Monkelog
 Order: -2

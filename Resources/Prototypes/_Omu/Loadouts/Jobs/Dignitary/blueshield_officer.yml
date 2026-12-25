@@ -40,8 +40,15 @@
   id: BlueshieldOfficerOuterBlueshieldMantleBlack
   effects:
   - !type:GroupLoadoutEffect
-    proto: SeniorBlueshieldOfficer
+    proto: VeteranBlueshieldOfficer
   equipment:
     neck: ClothingNeckMantleTwoBlueshield
 
-
+# boots
+- type: loadout
+  id: BSOAdvancedJackBoots
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: SeniorBlueshieldOfficer
+  equipment:
+    shoes: ClothingShoesBootsBSOJackAdvancedFilled
