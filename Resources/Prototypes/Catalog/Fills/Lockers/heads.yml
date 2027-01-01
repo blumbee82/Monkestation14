@@ -20,6 +20,7 @@
     - id: CargoMegaphone # goob - loudspeaker
     - id: SlotMachineHighRollerFlatPack # Goob - gambling
     - id: StockTradingCartridge #Omu STOCKS
+    - id: MaterialSiloFlatpack #Monke
 
 - type: entity
   id: LockerQuarterMasterFilled
@@ -184,6 +185,7 @@
     - id: WeaponLauncherSingularityBuster
     - id: MachinePowerTransmissionLaserFlatpack
     - id: RCDRechargingCE
+    - id: MaterialSiloFlatpack #Monke
 
 # Hardsuit table, used for suit storage as well
 - type: entityTable
@@ -259,6 +261,7 @@
     - id: DiseaseDiagnoserFlatPack
     - id: VaccinatorFlatPack
     # Goobstation End
+    - id: MaterialSiloFlatpack #Monke
 
 # Hardsuit table, used for suit storage as well
 - type: entityTable
@@ -318,6 +321,7 @@
     - id: ScienceTechFabCircuitboard # Goobstation - Science Techfab
     - id: ClothingBeltGeminiHoloProjector # Goobstation - Who better to do science with than yourself?
     - id: MMI # Goobstation
+    - id: MaterialSiloFlatpack #Monke
 
 # Hardsuit table, used for suit storage as well
 - type: entityTable
