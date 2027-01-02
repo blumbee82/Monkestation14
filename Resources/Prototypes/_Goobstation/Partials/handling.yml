@@ -1,9 +1,9 @@
-- type: !PartialOnly soundCollection
-  id: GenericPickup
-  files: !Clear
-  - /Audio/_Goobstation/Items/Handling/plastic_pick_up.ogg
-  - /Audio/_Goobstation/Items/Handling/component_pickup.ogg
-  - /Audio/_Goobstation/Items/Handling/disk_pickup.ogg
+#- type: !PartialOnly soundCollection #Monke
+#  id: GenericPickup
+#  files: !Clear
+#  - /Audio/_Goobstation/Items/Handling/plastic_pick_up.ogg
+#  - /Audio/_Goobstation/Items/Handling/component_pickup.ogg
+#  - /Audio/_Goobstation/Items/Handling/disk_pickup.ogg
 
 - type: !PartialOnly entity
   id: ClothingHeadset
