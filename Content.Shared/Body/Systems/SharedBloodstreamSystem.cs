@@ -91,7 +91,7 @@ public abstract partial class SharedBloodstreamSystem : EntitySystem
             // Blood level regulation. Must be alive.
             if (!_mobStateSystem.IsDead(uid))
             {
-                TryRegulateBloodLevel(uid, bloodstream.BloodRefreshAmount);
+                TryRegulateBloodLevel(uid, bloodstream.BloodRefreshAmount * bloodstream.VolumeScale); // Goob
 
                 TickBleed((uid, bloodstream));
 
@@ -158,7 +158,7 @@ public abstract partial class SharedBloodstreamSystem : EntitySystem
                 }
             }
 
-            var missingBlood = bloodstream.BloodReferenceSolution.Volume - bloodstream.BloodSolution.Value.Comp.Solution.Volume;
+            var missingBlood = (bloodstream.BloodReferenceSolution.Volume - bloodstream.BloodSolution.Value.Comp.Solution.Volume) / bloodstream.VolumeScale; // Goob
 
             bloodstream.BleedAmountFromWounds = (float) total; // why was it ever divided by 4? Goobstation
 
@@ -287,7 +287,7 @@ public abstract partial class SharedBloodstreamSystem : EntitySystem
         if (TryComp<BodyComponent>(ent, out var body) && body.BodyType == BodyType.Simple) // Goobstation
             TryModifyBleedAmount(ent.AsNullable(), totalFloat); // Goobstation - do not apply base bleed to woundmed supported bodies
 
-        SplatterBloodOnWalls(ent, totalFloat); // Goob
+        SplatterBloodOnWalls(ent, totalFloat, damage.GetTotal().Float(), args.Origin); // Goob
 
         /// Critical hit. Causes target to lose blood, using the bleed rate modifier of the weapon, currently divided by 5
         /// The crit chance is currently the bleed rate modifier divided by 25.
@@ -373,7 +373,7 @@ public abstract partial class SharedBloodstreamSystem : EntitySystem
         if (SolutionContainer.ResolveSolution(ent.Owner, ent.Comp.BloodSolutionName, ref ent.Comp.BloodSolution))
         {
             SolutionContainer.RemoveAllSolution(ent.Comp.BloodSolution.Value);
-            TryModifyBloodLevel(ent.AsNullable(), ent.Comp.BloodReferenceSolution.Volume);
+            TryRegulateBloodLevel(ent.AsNullable(), ent.Comp.BloodReferenceSolution.Volume); // Goob
         }
     }
 
@@ -472,6 +472,13 @@ public abstract partial class SharedBloodstreamSystem : EntitySystem
     /// </summary>
     public bool TryModifyBloodLevel(Entity<BloodstreamComponent?> ent, FixedPoint2 amount)
     {
+        // Goob edit start
+        if (!Resolve(ent, ref ent.Comp, logMissing: false))
+            return false;
+
+        amount *= ent.Comp.VolumeScale;
+        // Goob edit end
+
         var reference = 1f;
 
         if (amount < 0)
@@ -550,14 +557,14 @@ public abstract partial class SharedBloodstreamSystem : EntitySystem
             return false;
         }
 
-        var leakedBlood = SolutionContainer.SplitSolution(ent.Comp.BloodSolution.Value, amount);
+        var leakedBlood = SolutionContainer.SplitSolution(ent.Comp.BloodSolution.Value, amount * ent.Comp.VolumeScale); // Goob
 
         if (!SolutionContainer.ResolveSolution(ent.Owner, ent.Comp.BloodTemporarySolutionName, ref ent.Comp.TemporarySolution, out var tempSolution))
             return true;
 
         tempSolution.AddSolution(leakedBlood, PrototypeManager);
 
-        if (tempSolution.Volume > ent.Comp.BleedPuddleThreshold)
+        if (tempSolution.Volume > ent.Comp.BleedPuddleThreshold * ent.Comp.VolumeScale) // Goob
         {
             // Pass some of the chemstream into the spilled blood.
             if (SolutionContainer.ResolveSolution(ent.Owner, ent.Comp.BloodSolutionName, ref ent.Comp.BloodSolution))
@@ -647,7 +654,7 @@ public abstract partial class SharedBloodstreamSystem : EntitySystem
             SolutionContainer.RemoveAllSolution(ent.Comp.TemporarySolution.Value);
         }
 
-        RaiseSplashOnWall(Transform(ent).Coordinates, tempSol.Clone()); // Goob
+        OnAllSolutionsSpilled(ent.Owner, tempSol); // Goob
         _puddle.TrySpillAt(ent, tempSol, out _);
     }
 

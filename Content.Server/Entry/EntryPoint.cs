@@ -75,7 +75,6 @@ namespace Content.Server.Entry
         [Dependency] private readonly MultiServerKickManager _multiServerKick = default!;
         [Dependency] private readonly PlayTimeTrackingManager _playTimeTracking = default!;
         [Dependency] private readonly PlayerRateLimitManager _rateLimit = default!;
-        [Dependency] private readonly RecipeManager _recipe = default!;
         [Dependency] private readonly RulesManager _rules = default!;
         [Dependency] private readonly ServerApi _serverApi = default!;
         [Dependency] private readonly ServerInfoManager _serverInfo = default!;
@@ -85,6 +84,7 @@ namespace Content.Server.Entry
 
         // Monkestation start
         [Dependency] private readonly RoleTimeExemptionManager _roleTimeExemptionManager = default!;
+
         // Monkestation end
 
         public override void PreInit()
@@ -163,7 +163,6 @@ namespace Content.Server.Entry
                 return;
             }
 
-            _recipe.Initialize();
             _admin.Initialize();
             _afk.Initialize();
             _rules.Initialize();

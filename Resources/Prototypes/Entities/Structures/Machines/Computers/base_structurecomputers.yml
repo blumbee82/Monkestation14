@@ -7,6 +7,12 @@
   placement:
     mode: SnapgridCenter
   components:
+  - type: AmbientOnPowered # Goob
+  - type: AmbientSound # Goob
+    range: 2
+    volume: -21
+    sound:
+      path: /Audio/_Goobstation/Ambience/Machines/computer_hum.ogg
   - type: Animateable
   - type: MeleeSound
     soundGroups:
@@ -19,7 +25,11 @@
       - board
   - type: Computer
   - type: ApcPowerReceiver
-    powerLoad: 200
+    powerLoad: 50
+  - type: PowerState
+    idlePowerDraw: 50
+    workingPowerDraw: 500
+  - type: UIPowerState
   - type: ExtensionCableReceiver
   - type: ActivatableUIRequiresPower
   - type: ESForcedFacingUi # Goob

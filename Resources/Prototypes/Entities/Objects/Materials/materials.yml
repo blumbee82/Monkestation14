@@ -98,6 +98,10 @@
   name: cloth
   suffix: Full
   components:
+  - type: Bandage # Goobstation
+    instantReduction: 0.25
+    bleedReduction: 0.025
+    absorbency: 15
   - type: Healing
     damageContainers:
       - Biological
@@ -891,6 +895,8 @@
   description: Pieces of a goliath's rocky hide, these might be able to make your suit a bit more durable to attack from the local fauna.
   suffix: Full
   components:
+  - type: Fish # omu
+    difficulty: 0.023
   - type: Sprite
     sprite: Objects/Materials/hide.rsi
     layers:

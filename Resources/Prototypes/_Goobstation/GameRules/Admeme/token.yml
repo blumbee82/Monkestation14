@@ -78,6 +78,7 @@
       roleLoadout:
       - RoleSurvivalNukie
       components:
+      - type: SiteInfectionImmune
       - type: NukeOperative
       - type: RandomMetadata
         nameSegments:
@@ -112,6 +113,15 @@
   components:
   - type: RandomSpawnRule
     prototype: SpawnPointGhostBinglePrimeToken
+  - type: StationEvent
+    isSelectable: false
+
+- type: entity
+  parent: BongleSpawn
+  id: TokenBongleSpawn
+  components:
+  - type: RandomSpawnRule
+    prototype: SpawnPointGhostBonglePrimeToken
   - type: StationEvent
     isSelectable: false
 
@@ -534,6 +544,7 @@
       roleLoadout:
       - RoleSurvivalNukie
       components:
+      - type: SiteInfectionImmune
       - type: RandomMetadata
         nameSegments:
         - NamesSyndicateNormal

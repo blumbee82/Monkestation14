@@ -1,7 +1,7 @@
 - type: gameMap
   id: Exo
   mapName: 'Exo'
-  mapPath: /Maps/exo.yml
+  mapPath: /Maps/_Goobstation/exo.yml
   minPlayers: 25
   maxPlayers: 70
   stations:
@@ -38,6 +38,7 @@
             ChiefMedicalOfficer: [ 1, 1 ]
             Chemist: [ 2, 2 ]
             MedicalDoctor: [ 4, 4 ]
+            Surgeon: [ 1, 1 ] # Goob
             MedicalIntern: [ 3, 3 ]
             Paramedic: [ 1, 1 ]
             #science
@@ -64,3 +65,8 @@
             #silicon
             StationAi: [ 1, 1 ]
             Borg: [ 2, 2 ]
+            #goob
+            NanotrasenRepresentative: [ 1, 1 ]
+            BlueshieldOfficer: [ 1, 1 ]
+            Brigmedic: [ 1, 1 ]
+            ShaftMiner: [ 3, 3 ]

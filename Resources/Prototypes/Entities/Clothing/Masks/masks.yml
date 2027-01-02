@@ -197,6 +197,8 @@
     sprite: Clothing/Mask/medical.rsi
   - type: BreathMask
   - type: IngestionBlocker
+  - type: Sterile #Monke
+    permanent: true
   - type: Tag
     tags:
     - PetWearable
@@ -462,6 +464,12 @@
         Aerial: -0.6
       chanceMultipliers:
         Aerial: 0.4
+  # Goobstation start
+  - type: Disposable
+    wearLimit: 600
+  - type: Sterile
+    permanent: true #Monke
+  # Goobstation end
 
 - type: entity
   parent: ClothingMaskBase

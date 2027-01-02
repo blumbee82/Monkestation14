@@ -236,6 +236,9 @@ public sealed partial class ChatSystem : SharedChatSystem
         if (!CanSendInGame(message, shell, player))
             return;
 
+        if (TryRedirectChat(source, message, player, desiredType == InGameICChatType.Emote)) // Goob
+            return;
+
         ignoreActionBlocker = CheckIgnoreSpeechBlocker(source, ignoreActionBlocker);
 
         // this method is a disaster
@@ -249,6 +252,10 @@ public sealed partial class ChatSystem : SharedChatSystem
         if (player != null)
         {
             _chatManager.EnsurePlayer(player.UserId).AddEntity(GetNetEntity(source));
+
+            // Goob
+            var chatEv = new PlayerChatMessageEvent(player, desiredType.ToString(), message);
+            RaiseLocalEvent(ref chatEv);
         }
 
         if (desiredType == InGameICChatType.Speak && message.StartsWith(LocalPrefix))
@@ -289,11 +296,16 @@ public sealed partial class ChatSystem : SharedChatSystem
         if (language.SpeechOverride.ChatTypeOverride is { } chatTypeOverride)
             desiredType = chatTypeOverride;
 
+        desiredType = RestrictSoftCritSpeech(source, desiredType, ignoreActionBlocker, out var softCrit); // Goob
+
         // This message may have a radio prefix, and should then be whispered to the resolved radio channel
         if (checkRadioPrefix)
         {
             if (TryProcessRadioMessage(source, message, out var modMessage, out var channel))
             {
+                if (softCrit) // Goob
+                    channel = null;
+
                 SendEntityWhisper(source, modMessage, range, channel, nameOverride, language, hideLog, ignoreActionBlocker, colorOverride); // Goob edit & Einstein Engines - Language
                 return;
             }
@@ -356,6 +368,9 @@ public sealed partial class ChatSystem : SharedChatSystem
         if (player?.AttachedEntity is not { Valid: true } entity || source != entity)
             return;
 
+        if (TryRedirectChat(source, message, player)) // Goob
+            return;
+
         message = SanitizeInGameOOCMessage(message);
 
         var sendType = type;
@@ -377,6 +392,10 @@ public sealed partial class ChatSystem : SharedChatSystem
         RaiseLocalEvent(source, ref ev, true);
         if (ev.Cancelled)
             return;
+
+        // Goob
+        var chatEv = new PlayerChatMessageEvent(player, sendType.ToString(), message);
+        RaiseLocalEvent(ref chatEv);
 
         switch (sendType)
         {
@@ -416,8 +435,7 @@ public sealed partial class ChatSystem : SharedChatSystem
     {
         sender ??= Loc.GetString("chat-manager-sender-announcement");
 
-        var wrappedMessage = Loc.GetString("chat-manager-sender-announcement-wrap-message", ("sender", sender), ("message", FormattedMessage.EscapeText(message)));
-        _chatManager.ChatMessageToAll(ChatChannel.Radio, message, wrappedMessage, default, false, true, colorOverride);
+        SendAnnouncementMessage(Filter.Broadcast(), message, sender, default, colorOverride); // Goob
         if (playSound)
         {
             // Monkestation edit - announcement prototypes
@@ -458,8 +476,7 @@ public sealed partial class ChatSystem : SharedChatSystem
     {
         sender ??= Loc.GetString("chat-manager-sender-announcement");
 
-        var wrappedMessage = Loc.GetString("chat-manager-sender-announcement-wrap-message", ("sender", sender), ("message", FormattedMessage.EscapeText(message)));
-        _chatManager.ChatMessageToManyFiltered(filter, ChatChannel.Radio, message, wrappedMessage, source ?? default, false, true, colorOverride);
+        SendAnnouncementMessage(filter, message, sender, source ?? default, colorOverride); // Goob
         if (playSound)
         {
             // Monkestation edit start - announcer variation
@@ -498,7 +515,6 @@ public sealed partial class ChatSystem : SharedChatSystem
     {
         sender ??= Loc.GetString("chat-manager-sender-announcement");
 
-        var wrappedMessage = Loc.GetString("chat-manager-sender-announcement-wrap-message", ("sender", sender), ("message", FormattedMessage.EscapeText(message)));
         var station = _stationSystem.GetOwningStation(source);
 
         if (station == null)
@@ -519,7 +535,7 @@ public sealed partial class ChatSystem : SharedChatSystem
         }
         // Monkestation edit end
 
-        _chatManager.ChatMessageToManyFiltered(filter, ChatChannel.Radio, message, wrappedMessage, source, false, true, colorOverride);
+        SendAnnouncementMessage(filter, message, sender, source, colorOverride); // Goob
 
         if (playDefaultSound)
         {
@@ -876,7 +892,7 @@ public sealed partial class ChatSystem : SharedChatSystem
         var wrappedMessage = Loc.GetString("chat-manager-entity-me-wrap-message",
             ("entityName", name),
             ("entity", ent),
-            ("message", FormattedMessage.RemoveMarkupPermissive(action))); // Goob - Fix (malformed markup throws)
+            ("message", FormattedMessage.EscapeText(FormattedMessage.RemoveMarkupPermissive(action)))); // Goob - Fix (malformed markup throws)
 
         if (checkEmote && !TryEmoteChatInput(source, action))
             return;

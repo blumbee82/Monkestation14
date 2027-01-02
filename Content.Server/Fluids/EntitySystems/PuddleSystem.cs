@@ -4,6 +4,7 @@ using Content.Server.Fluids.Components;
 using Content.Shared._Funkystation.WallStains; // Goob
 using Content.Server.Spreader;
 using Content.Goobstation.Common.Footprints;
+using Content.Goobstation.Shared.Splatter; // Goob
 using Content.Shared.Chemistry;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.Components.SolutionManager;
@@ -49,13 +50,16 @@ public sealed partial class PuddleSystem : SharedPuddleSystem
 
     private static readonly ProtoId<ReagentPrototype> CopperBlood = "CopperBlood";
 
+    // goobstation
+    private static readonly ProtoId<ReagentPrototype> AnomalocaridCopperBlood = "AnomalocaridCopperBlood"; // goobstation
+
      // goobstation
     private static readonly ProtoId<ReagentPrototype> BloodChangeling = "BloodChangeling"; // goobstation
 
      // goobstation
     private static readonly ProtoId<ReagentPrototype> BlackBlood = "BlackBlood"; // goobstation
 
-    private static string[] _standoutReagents = [Blood, Slime, CopperBlood, BloodChangeling, BlackBlood]; // goobstation - added BloodChangeling, BlackBlood
+    private static string[] _standoutReagents = [Blood, Slime, CopperBlood, AnomalocaridCopperBlood, BloodChangeling, BlackBlood]; // goobstation - added AnomalocaridCopperBlood, BloodChangeling, BlackBlood
 
     private EntityQuery<PuddleComponent> _puddleQuery;
 
@@ -478,6 +482,9 @@ public sealed partial class PuddleSystem : SharedPuddleSystem
         _color.RaiseEffect(spilled.GetColor(_prototypeManager), targets,
             Filter.Pvs(entity, entityManager: EntityManager));
 
+        var splashEv = new SplashSpillEvent(entity, coordinates, spilled); // Goob
+        RaiseLocalEvent(ref splashEv); // Goob
+
         var wallSplash = new SplashOnWallEvent(coordinates, spilled.Clone()); // Goob
         RaiseLocalEvent(ref wallSplash); // Goob
 
@@ -561,6 +568,7 @@ public sealed partial class PuddleSystem : SharedPuddleSystem
         var puddleQuery = GetEntityQuery<PuddleComponent>();
         var sparklesQuery = GetEntityQuery<EvaporationSparkleComponent>();
         var footprintQuery = GetEntityQuery<FootprintComponent>(); // Corvax-Next-Footprints
+        var splatterQuery = GetEntityQuery<SplatterComponent>(); // Goob
 
         while (anchored.MoveNext(out var ent))
         {
@@ -575,7 +583,7 @@ public sealed partial class PuddleSystem : SharedPuddleSystem
                 continue;
 
             // Corvax-Next-Footprints-Start
-            if (footprintQuery.HasComp(ent))
+            if (footprintQuery.HasComp(ent) || splatterQuery.HasComp(ent)) // Goob
                 continue;
             // Corvax-Next-Footprints-End
 
@@ -614,6 +622,7 @@ public sealed partial class PuddleSystem : SharedPuddleSystem
         var anc = _map.GetAnchoredEntitiesEnumerator(tile.GridUid, grid, tile.GridIndices);
         var puddleQuery = GetEntityQuery<PuddleComponent>();
         var footprintQuery = GetEntityQuery<FootprintComponent>(); // Corvax-Next-Footprints
+        var splatterQuery = GetEntityQuery<SplatterComponent>(); // Goob
 
         while (anc.MoveNext(out var ent))
         {
@@ -621,7 +630,7 @@ public sealed partial class PuddleSystem : SharedPuddleSystem
                 continue;
 
             // Corvax-Next-Footprints-Start
-            if (footprintQuery.HasComponent(ent.Value))
+            if (footprintQuery.HasComponent(ent.Value) || splatterQuery.HasComponent(ent.Value)) // Goob
                 continue;
             // Corvax-Next-Footprints-End
 

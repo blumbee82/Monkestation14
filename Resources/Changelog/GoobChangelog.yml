@@ -27651,3 +27651,737 @@ Entries:
       message: Fixed projectiles that were supposed to penetrate not doing as such.
   id: 3090
   time: '2026-12-16T19:35:42.0000000+00:00'
+- author: rivermyth
+  changes:
+    - type: Fix
+      message: Bumped the engine version to prevent a server crash exploit.
+  id: 3091
+  time: '2026-12-21T20:07:31.0000000+00:00'
+- author: Durk
+  changes:
+    - type: Tweak
+      message: >-
+        More changes to director...... no more 10 nukies..... more antags should
+        spawn.... and changed how it counts connected/readied players again.
+        long story short if you freaks want the correct number of antags you
+        NEED TO READY UP. i cant magically fill 5 ling slots when only 25 people
+        are ready and only 4 of them have ling enabled. rot rot rot rot rot rot
+        rot rot rot rot rot
+  id: 3092
+  time: '2026-12-23T15:17:05.0000000+00:00'
+- author: NotActuallyMarty
+  changes:
+    - type: Fix
+      message: Mining shuttle spawns on Packed again.
+  id: 3093
+  time: '2026-12-24T21:16:57.0000000+00:00'
+- author: rivermyth
+  changes:
+    - type: Fix
+      message: Fixed Exo not using new goob version of the map.
+    - type: Add
+      message: On Exo and Snowball, added Lawbringer.
+    - type: Add
+      message: On Exo, added xenobiology, CC jobs, and Brigmedic.
+    - type: Add
+      message: On Snowball, added plasma gas miner.
+    - type: Tweak
+      message: Fixed Snowball and Exo not having CC jobs or Shaft Miners.
+  id: 3094
+  time: '2026-12-24T21:17:16.0000000+00:00'
+- author: HarelNo
+  changes:
+    - type: Add
+      message: Shaft miners to submarine.
+    - type: Tweak
+      message: Ai power fixed on submarine (guys I swear)
+  id: 3095
+  time: '2026-12-24T21:17:25.0000000+00:00'
+- author: IvanKuvalda
+  changes:
+    - type: Tweak
+      message: Secborg resprite by yummi
+  id: 3096
+  time: '2026-12-25T02:08:09.0000000+00:00'
+- author: rivermyth
+  changes:
+    - type: Fix
+      message: Maybe probably fixed multiple santas spawning at once
+    - type: Tweak
+      message: Most santa equipment is now unremovable.
+    - type: Tweak
+      message: Santa now spawns inside vents instead of on top of them.
+    - type: Tweak
+      message: Santa can no longer open unsafe presents.
+  id: 3097
+  time: '2026-12-25T02:30:10.0000000+00:00'
+- author: Durk
+  changes:
+    - type: Add
+      message: >-
+        Crew now have personal bank accounts linked to their ID cards and get
+        paid every 10 minutes from the station treasury, based on their
+        department and job.
+    - type: Add
+      message: >-
+        The funding allocation computer is now the Payroll computer. The HoP and
+        Captain can set department wages, adjust individual pay, issue bonuses,
+        and lock or re-link accounts when an ID is lost or stolen.
+    - type: Add
+      message: >-
+        Added the NanoBank PDA program for checking your balance, paychecks and
+        transaction history.
+    - type: Add
+      message: Added ATMs for withdrawing and depositing spesos.
+    - type: Add
+      message: You can now send money to other crew over NanoChat.
+    - type: Add
+      message: >-
+        Added the payment terminal, a handheld card reader you can use to charge
+        others for services, found in the Vendomat
+    - type: Add
+      message: Most non-department specific vendors now cost money to get items from.
+    - type: Add
+      message: >-
+        Re implemented the global material silo (its functionally different
+        now). Instead of materials automatically going to linked machines, you
+        can now buy mats from cargo from material dispensers, located around the
+        station.
+    - type: Add
+      message: >-
+        Added the recycling machine, which pays a small amount for each piece of
+        trash you feed it.
+    - type: Add
+      message: >-
+        Security can now issue tickets for I and II Degree crimes using a ticket
+        printer, as an alternative to brig time. Fines are paid at the new
+        ticket console at sec front. Failure to pay tickets results in automatic
+        wanted status, and an additional failure to pay tickets charge.
+    - type: Add
+      message: >-
+        The HoS and Warden can change ticket fines and cancel active tickets at
+        the ticket console.
+    - type: Remove
+      message: >-
+        Department accounts have been removed. Cargo and the station effectively
+        share the same balance.
+    - type: Tweak
+      message: >-
+        Cargo consoles now show the spendable balance, excluding money reserved
+        for upcoming payroll.
+    - type: Remove
+      message: Removed departmental silos.
+    - type: Add
+      message: Added a new counterfeiting crime to SLaw.
+    - type: Fix
+      message: >-
+        Fixed a bug that allowed you to turn counterfeit spesos into real
+        spesos.
+    - type: Tweak
+      message: >-
+        Counterfeit spesos no longer can be accepted by machines, if you want to
+        turn them into real spesos go scam some people.
+    - type: Add
+      message: >-
+        The emote wheel now has an interactions section that replaces the old
+        right click interact verbs, open the emote wheel while your cursor is on
+        top of something to interact with it
+    - type: Add
+      message: >-
+        New interactions, including slapping, offering items, piggyback carry
+        (ts tuff trust), and leaning on walls
+    - type: Add
+      message: >-
+        New duo emotes that you can perform with others, including highfives,
+        fistbumps, and rock paper scissors
+    - type: Add
+      message: Bodybags can now be carried.
+    - type: Add
+      message: >-
+        Surrender emote, notably separate from the rest as it drops the items
+        you are currently holding and allows you to be instantly cuffed.
+    - type: Add
+      message: >-
+        Yawns are now contagious, (as well as some other emotes but shh dont
+        tell anyone)
+    - type: Add
+      message: >-
+        Several new emotes under existing categories, as well as new face and
+        body emote categories.
+    - type: Add
+      message: Sprite updates for several old emotes (and obviously all the new ones)
+    - type: Tweak
+      message: >-
+        Announcements are now in Tau-Ceti, if you do not understand it they will
+        appear as gibberish.
+    - type: Tweak
+      message: >-
+        SMES, and other batteries, now sell for much less. I may have nerfed
+        this too hard, so feel free to make PRs to buff it up again a bit.
+    - type: Add
+      message: >-
+        New market saturation system, the more you sell something on ATS the
+        less it's worth, with its value gradually returning to normal over time.
+    - type: Add
+      message: >-
+        Cigarettes and lollypops will now fall out of your mouth if you get
+        knocked down
+    - type: Tweak
+      message: Zombies are now slightly slower, and have a lot less regen.
+    - type: Add
+      message: >-
+        Guest passes and guest pass terminals. Command members can now hand out
+        temporary access to their departments, e.g. for janitors to clean them.
+    - type: Add
+      message: Added impact visuals and particles when hitting structures.
+    - type: Tweak
+      message: Walls can now be repaired via welding.
+    - type: Add
+      message: >-
+        Added dynamic blood drips, sprays, etc when bleeding or getting
+        delimbed, as well as vomit splatters and splatters from thrown
+        containers.
+    - type: Add
+      message: Added proper sinks, showers, and washing machines.
+    - type: Add
+      message: >-
+        Clothes, items, and mobs can now get stained with reagents, I bet you
+        cant guess how to clean them.
+    - type: Add
+      message: >-
+        Added hygeinebot, a build-able robot that chases down anyone covered in
+        blood to clean them
+    - type: Add
+      message: >-
+        MORE VIROLOGY SLOP!!! Blood, rotting bodies, and general grime and dirt
+        will make clothes, tools, and hands dirty. Touching shit will cause it
+        to spread, and you need to clean shit off with showers, washing machines
+        etc.
+    - type: Add
+      message: >-
+        Surgical tools, latex and nitrile gloves, and sterile masks now start
+        sterile, and lose it when touched by anything that isn't sterile
+    - type: Add
+      message: >-
+        Latex gloves and sterile masks are now single use, and come in dispenser
+        boxes of 12 that you click to pull one out
+    - type: Add
+      message: The medical techfab can print glove and mask boxes
+    - type: Add
+      message: >-
+        Added the autoclave, you can put tools and shit in them to sterilize
+        them
+    - type: Add
+      message: >-
+        Added wound infections, open wounds and doing surgery with unclean tools
+        and mask/gloves can cause an infection in limbs that will slowly go up
+        in sevirty until it becomes septic, followed by necrosis (which has a
+        new surgery to fix).
+    - type: Add
+      message: >-
+        Added sterilizine, a disinfectant made from ethanol, charcoal and
+        chlorine.
+    - type: Add
+      message: Diseases can now spread through blood
+    - type: Add
+      message: >-
+        Skin lesions, abscesses, coughing and sneezing symptoms will now cause
+        the player to spread disease through contact with their hands and
+        clothes
+    - type: Add
+      message: >-
+        Swabs can now take disease samples from contaminated items, not just
+        players
+    - type: Add
+      message: Latex gloves can be blown up into balloons by mouth or from a gas tank
+    - type: Add
+      message: >-
+        The health analyzer now lists infected body parts under the patient's
+        conditions
+    - type: Add
+      message: >-
+        Infection control guidebook page, plus updates to the surgery, utility
+        Surgeries and virology pages
+    - type: Add
+      message: >-
+        Abductors' tools are permanently sterile, cuz alien magic tech or sum
+        idk
+    - type: Add
+      message: >-
+        Borgs are always sterile, cuz i dun want to have to think about how to
+        deal with them
+    - type: Tweak
+      message: Operating without a mask and gloves no longer deals poison damage
+    - type: Tweak
+      message: Spaceacilin now also treats wound infections
+    - type: Tweak
+      message: >-
+        Latex and nitrile gloves now reduce the chance of catching diseases
+        through physical contact
+    - type: Tweak
+      message: >-
+        Surgical supplies boxes and duffel bags now come with glove and mask
+        boxes, as well as a bottle of sterilizine
+    - type: Remove
+      message: >-
+        You can no longer see if a mob is dead, or if a soul is departed (not
+        ssd/catatonic) without a medhud.
+    - type: Add
+      message: >-
+        You can now check the pulse of any mob to see if it's alive, crit, or
+        dead.
+    - type: Add
+      message: >-
+        Almost entirely 1-1 ported /tg/station's cooking. Kitchens can now use
+        ovens, griddles, charcoal grills, stoves with soup pots, deep fryers,
+        food processors, drying racks, ice cream vats and coffeemakers. You can
+        print their machine boards print from the service lathe.
+    - type: Add
+      message: >-
+        Added nearly 500 new foods and around 750 recipes from /tg/, including
+        burgers, sandwiches, pastries, frozen treats, Mexican, Tiziran, Martian
+        and Mothic dishes, and almost 50 soups.
+    - type: Add
+      message: >-
+        Cutting boards! Put ingredients on one and use Prepare to pick what to
+        make
+    - type: Add
+      message: >-
+        Soups are now cooked in a soup pot on a stove and poured into bowls,
+        which show what's in them. Cook a pot with random ingredients and you
+        get a custom soup wow!!!
+    - type: Add
+      message: >-
+        Make your own sandwiches, pizzas, pies, pasta, salads and ice cream from
+        almost any ingredients.
+    - type: Add
+      message: >-
+        Cooked food now has a quality rating, good food gives a "well fed" buff,
+        and some dishes give special effects such as cooling off or waddling
+    - type: Add
+      message: Chefs can give food a chef's kiss to infuse it with love
+    - type: Add
+      message: >-
+        Food dropped on the floor picks up germs, goes moldy if left out, and
+        can give you food poisoning
+    - type: Add
+      message: >-
+        The charcoal grill grills anything you put on it, and you can leave food
+        on it for better grills
+    - type: Add
+      message: >-
+        Added 20 new crops, including cucumbers, herbs, peanuts, olives, beets,
+        plums, korta nuts and vanilla.
+    - type: Add
+      message: New fish to catch, moonfish, armorfish, gunner jellyfish and squid.
+    - type: Add
+      message: Added plates that actually function as plates
+    - type: Add
+      message: >-
+        Every recipe is now in the guidebook, with its ingredients, cooking
+        method, quality and what it's used in.
+    - type: Tweak
+      message: Many dishes moved out of the microwave to the machine that makes sense
+    - type: Tweak
+      message: >-
+        The chef vendor now stocks cutting boards, more condiments, seaweed
+        sheets, plates, coffee cartridges, and octopus
+    - type: Add
+      message: Added paint-able picket signs and sandwhich boards.
+    - type: Add
+      message: >-
+        pAIs can now project themselves as a hologram near their card, with 18
+        forms to choose from
+    - type: Add
+      message: You can now alt-click a pAI to change some its settings
+    - type: Add
+      message: >-
+        Added four new pAI apps, Crew Manifest, Station News, Host Health Scan
+        and Integrated Light
+    - type: Fix
+      message: Wiping a pAI now resets its software store and memory points
+    - type: Add
+      message: >-
+        You can now shake cans and bottles by hitting alt+z or right clicking
+        them and clicking shake
+    - type: Add
+      message: Shaken drinks now burst and spray everywhere
+    - type: Tweak
+      message: Updated all maps currently in rotation, i think
+  id: 3098
+  time: '2026-12-25T02:30:34.0000000+00:00'
+- author: TurboTrackerss14
+  changes:
+    - type: Fix
+      message: BSO monitor implanter now correctly shows the injection text.
+    - type: Fix
+      message: VoiceMask uplink text returned.
+  id: 3099
+  time: '2026-12-25T02:31:23.0000000+00:00'
+- author: jorgun
+  changes:
+    - type: Fix
+      message: Fixed chem movment modifier
+    - type: Fix
+      message: fixed drone t-ray
+  id: 3100
+  time: '2026-12-25T02:32:10.0000000+00:00'
+- author: Durk
+  changes:
+    - type: Tweak
+      message: Heavily lowered the values for infections/sepsis/necrosis
+    - type: Fix
+      message: Fixed remove necrotic tissue surgery only showing on non-necrotic limbs
+    - type: Fix
+      message: Fixed cleanades/space cleaner crashing the server
+  id: 3101
+  time: '2026-12-25T03:30:34.0000000+00:00'
+- author: Durk
+  changes:
+    - type: Fix
+      message: >-
+        Fixed food processors and deep fryers being not being able to be
+        wrenched and unachored.
+    - type: Fix
+      message: Fixed food processors and autoclaves appearing below tables.
+  id: 3102
+  time: '2026-12-25T03:59:44.0000000+00:00'
+- author: Durk
+  changes:
+    - type: Tweak
+      message: Nerfed blood stains from dragging bodies
+    - type: Tweak
+      message: >-
+        Blood spurts are based off of bloodstream size (no massive blood sprays
+        from mice anymore)
+    - type: Fix
+      message: Fixed salvage points
+  id: 3103
+  time: '2026-12-25T05:16:53.0000000+00:00'
+- author: Durk
+  changes:
+    - type: Remove
+      message: Removed ATM autocorrecting to "at the moment"
+    - type: Fix
+      message: Fixed a few jobs not spawning with nanobank
+    - type: Fix
+      message: >-
+        Fixed jobs on the payroll computer not updating. (NOTE: if its a new ID
+        you need to link it before setting the job, and if its a custom job, you
+        need to set it to the closest job first then change the name)
+  id: 3104
+  time: '2026-12-25T15:11:08.0000000+00:00'
+- author: OnsenCapy
+  changes:
+    - type: Add
+      message: Added the bongle. Which side are you on?
+  id: 3105
+  time: '2026-12-25T22:07:47.0000000+00:00'
+- author: Durk
+  changes:
+    - type: Tweak
+      message: >-
+        Slightly increased chances of getting wound infections, specifically
+        during non-sterile surgery
+    - type: Tweak
+      message: >-
+        You can only surgically clear necrotic tissue now, you have to use
+        spaceacillin to cure infections otherwise.
+    - type: Fix
+      message: Fixed surgery? Hopefully actually this time?
+    - type: Fix
+      message: >-
+        Fixed material silo not taking plasma and some other non-sheet
+        materials.
+    - type: Fix
+      message: >-
+        Fixed lots of random shit like cloth, clothes, spesos, soap, etc
+        rotting.
+  id: 3106
+  time: '2026-12-25T23:12:40.0000000+00:00'
+- author: OnsenCapy
+  changes:
+    - type: Add
+      message: >-
+        Changed the sprites of the bulletproof vest and security helmet to
+        better match the color pallet of the current security gear.
+  id: 3107
+  time: '2026-12-25T23:48:19.0000000+00:00'
+- author: mrs
+  changes:
+    - type: Add
+      message: >-
+        Shoukou: ATMs, autoclaves, material dispensers, cooking appliances,
+        showers, washing machines, ticket terminals, and guest pass terminals.
+    - type: Remove
+      message: 'Shoukou: The ore silo, it''s over.'
+  id: 3108
+  time: '2026-12-26T21:55:16.0000000+00:00'
+- author: mrs-teg
+  changes:
+    - type: Add
+      message: 'Saltern: Placed the new appliances and terminals around the station.'
+  id: 3109
+  time: '2026-12-26T21:55:26.0000000+00:00'
+- author: Durk
+  changes:
+    - type: Tweak
+      message: Sterilizine spray bottle starts out sterile now
+    - type: Fix
+      message: Fixed disposable gloves and masks becoming unsterile when u glove up
+  id: 3110
+  time: '2026-12-27T04:00:19.0000000+00:00'
+- author: TechnicFighter
+  changes:
+    - type: Fix
+      message: Fixed the krav maga gloves selector not have the proper locale.
+  id: 3111
+  time: '2026-12-28T00:16:01.0000000+00:00'
+- author: cwestkaemper
+  changes:
+    - type: Fix
+      message: Fixed various broken/incorrect recipes
+  id: 3112
+  time: '2026-12-29T01:38:13.0000000+00:00'
+- author: ScorchedEyes
+  changes:
+    - type: Fix
+      message: Synths can no longer become Changelings.
+  id: 3113
+  time: '2026-12-29T18:36:17.0000000+00:00'
+- author: OnsenCapy
+  changes:
+    - type: Tweak
+      message: >-
+        Minor balancing changes to bongle due to player feedback pointing to
+        them being too weak. Bonglehills now need only 30 points; organs (as
+        well as materials) give extra points to the hill; Swallow time has been
+        reduced; Bongle headbutts are no longer cancelled by moving and possibly
+        a small bug fix with stomach contents of bongles.
+  id: 3114
+  time: '2026-12-30T16:13:45.0000000+00:00'
+- author: Durk
+  changes:
+    - type: Add
+      message: >-
+        Large rooms now echo and sounds travel around walls and through doorways
+        instead of straight through them
+    - type: Add
+      message: >-
+        Added hum to the station, creaks and hisses in maintenance, wind rushes
+        during breaches, and running sounds for more machines
+    - type: Add
+      message: Added ear ringing from explosions
+    - type: Add
+      message: Added a heart beat sfx when youre crit
+    - type: Add
+      message: >-
+        Added more footstep sounds for different floors, and more pickup, drop
+        and equip sounds
+    - type: Add
+      message: >-
+        Added audio options for output device, headphone 3D audio, muting while
+        unfocused, and volume by type of sound
+    - type: Add
+      message: >-
+        Added bloom, soft light, bounce light, dust motes, area tints, vignette
+        and film grain. Each can be turned off in the graphics options (dust
+        motes help you see spacing! may want to keep them on!)
+    - type: Add
+      message: >-
+        Added Low, Medium, High and Ultra graphics presets and an automatic one
+        that picks based on your frame rate
+    - type: Add
+      message: Added a sharpness slider
+    - type: Add
+      message: Added several screen effects when you get hit based on damage
+    - type: Add
+      message: Added a static overlay that appears when you are getting irradiated
+    - type: Add
+      message: >-
+        Hot gas now shimmers, and rooms gradually lose their colour as they lose
+        air
+    - type: Add
+      message: Moving air now also moves particles
+    - type: Add
+      message: You can now see your breath in the cold
+    - type: Add
+      message: >-
+        Smoke now reacts to mobs and bullets moving through them (CS2 devs you
+        aint shit!!)
+    - type: Tweak
+      message: Smoke now spreads smoothly instead of jumping from tile to tile
+    - type: Tweak
+      message: >-
+        Foam now has a dynamic shader for it instead of slop sprites, and
+        cleanades get bubblees
+    - type: Tweak
+      message: Spray bottles and fire extinguishers now use particles
+    - type: Tweak
+      message: >-
+        Cigarettes, lighters, candles, torches, grills, jetpacks, thrusters and
+        sparks now use particle effects
+    - type: Tweak
+      message: Space now casts a faint light and ambient occlusion has been improved
+    - type: Tweak
+      message: Lights and temporary effects now fade out instead of vanishing instantly
+    - type: Fix
+      message: >-
+        Fixed door animations glitching when a door changes direction partway
+        through
+    - type: Add
+      message: Added mentor help, press Shift+F1 to open it.
+    - type: Add
+      message: >-
+        Added per-server/roleplay-level bans. Expect NITRP to be more heavily
+        enforced on MRP.
+    - type: Add
+      message: >-
+        Added heart rates. Blood loss, running, electric shocks, stimulants and
+        heart damage can make your heart rate up, and eventually go into cardiac
+        arrest
+    - type: Add
+      message: >-
+        Added cardiac arrest. Your brain runs out of oxygen while your heart is
+        stopped, so get CPR, a defibrillator or life support quickly
+    - type: Add
+      message: >-
+        Defibrillators now have a manual mode with a BPM readout and Low,
+        Standard and High settings
+    - type: Add
+      message: >-
+        Restarted hearts stay weak for a few minutes. Rest in a bed, and avoid
+        running or stimulants
+    - type: Add
+      message: Added soft crit.
+    - type: Add
+      message: >-
+        Added severed arteries, dislocated limbs, collapsed lungs and
+        concussions, along with ways to treat them
+    - type: Add
+      message: Added several non-surgical options to heal injuries, read the guidebook.
+    - type: Add
+      message: >-
+        Added penlights, blood scanners and the advanced health analyzer. The
+        advanced analyzer needs Advanced Treatment research (or u can just be
+        cmo because they start with one)
+    - type: Add
+      message: >-
+        Added IV stands and IV bags for dripping blood or chemicals into
+        patients, or drawing blood from donors
+    - type: Add
+      message: Added blood types
+    - type: Add
+      message: >-
+        Added life support and anesthesia machines that medical can order from
+        cargo
+    - type: Add
+      message: >-
+        Added vitals monitors which clip to roller beds and display the patients
+        heart rate
+    - type: Add
+      message: Added triage tags which work on patients and body bags
+    - type: Add
+      message: Added the surgeon job, which needs 15 hours of medical playtime
+    - type: Add
+      message: Added surgery trays
+    - type: Add
+      message: >-
+        Added guidebook pages for heart problems, injuries, diagnosis and
+        patient equipment
+    - type: Tweak
+      message: >-
+        Gauze now wraps around bleeding limbs and slowly reduces bleeding until
+        it stops instead of directly reducing the amount of blood and instantly
+        being consumed.
+    - type: Tweak
+      message: Gauze no longer heals slash and piercing damage on people.
+    - type: Tweak
+      message: Cloth now works like gauze but is weaker
+    - type: Tweak
+      message: >-
+        Too much ephedrine, desoxyephedrine or stimulants can now cause cardiac
+        arrest, especially if you mix them
+    - type: Tweak
+      message: Bleeding now speeds up and slows down with your heart rate
+    - type: Tweak
+      message: >-
+        Dragging someone who's bleeding, or crawling in soft crit, now causes
+        more blood loss. Carry them or use a roller bed
+        instead!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! READ THIS ITS
+        IMPORTANT!!!!!!!!!!!!!
+    - type: Tweak
+      message: >-
+        Basic health analyzers no longer show everything, use the blood
+        scanners, penlights, and stethoscopes until you get advanced scanners
+    - type: Tweak
+      message: Stethoscopes now let you hear heart and lung problems
+    - type: Tweak
+      message: Heads are now much harder to cut off
+    - type: Tweak
+      message: Compact defibrillators now take 8 seconds between shocks, up from 5
+    - type: Add
+      message: >-
+        The medical techfab can print boards for life support and anesthesia
+        machines
+    - type: Tweak
+      message: >-
+        Blood packs now fill a lot less blood, consider using IV drips for
+        people missing a lot of blood!
+    - type: Tweak
+      message: >-
+        Body bags hold very little air, so living people inside suffocate after
+        about 10 seconds
+    - type: Fix
+      message: Internals now work inside closed lockers, crates and body bags
+    - type: Tweak
+      message: >-
+        Only tiny to small mobs fit in non-emagged washing machines now. Get
+        naked.
+    - type: Tweak
+      message: Several antags are now immune to wound infections.
+    - type: Fix
+      message: Artifacts can be triggered by splashes again.
+    - type: Add
+      message: Stasis beds now slow down infections.
+  id: 3115
+  time: '2027-01-01T16:20:56.0000000+00:00'
+- author: Durk
+  changes:
+    - type: Tweak
+      message: Re-enabled height/width sliders
+    - type: Fix
+      message: >-
+        Fixed hitboxes and harpy flight speed changing more than they should
+        based on character size
+    - type: Fix
+      message: Clones now get the right hitbox for their size
+    - type: Fix
+      message: Default characters no longer start at their species' minimum size
+    - type: Tweak
+      message: Blood volume now depends on your character's size and weight
+  id: 3116
+  time: '2027-01-01T20:50:31.0000000+00:00'
+- author: Durk
+  changes:
+    - type: Tweak
+      message: >-
+        New visuals should be significantly less GPU intensive, try different
+        graphics levels and stuff if you were lagging before u might be able to
+        set them higher, should be better.... i hope
+  id: 3117
+  time: '2027-01-02T00:42:24.0000000+00:00'
+- author: bobbble
+  changes:
+    - type: Add
+      message: >-
+        Anomalocarids are here from Impstation, they swam a long way to get
+        here, be nice!
+  id: 3118
+  time: '2027-01-02T00:43:02.0000000+00:00'
+- author: TurboTrackerss14
+  changes:
+    - type: Tweak
+      message: Damaged plating is no longer slippery
+  id: 3119
+  time: '2027-01-02T00:47:21.0000000+00:00'
