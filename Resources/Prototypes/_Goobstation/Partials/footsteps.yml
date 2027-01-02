@@ -7,31 +7,31 @@
   - /Audio/_Goobstation/Effects/Footsteps/suitstep4.ogg
   - /Audio/_Goobstation/Effects/Footsteps/suitstep5.ogg
 
-- type: !PartialOnly soundCollection
-  id: FootstepTile
-  files: !Clear
-  - /Audio/_Goobstation/Effects/Footsteps/tile1.ogg
-  - /Audio/_Goobstation/Effects/Footsteps/tile2.ogg
-  - /Audio/_Goobstation/Effects/Footsteps/tile3.ogg
-  - /Audio/_Goobstation/Effects/Footsteps/tile4.ogg
-  - /Audio/_Goobstation/Effects/Footsteps/tile5.ogg
-  - /Audio/_Goobstation/Effects/Footsteps/tile6.ogg
-  - /Audio/_Goobstation/Effects/Footsteps/tile7.ogg
-  - /Audio/_Goobstation/Effects/Footsteps/tile8.ogg
-  - /Audio/_Goobstation/Effects/Footsteps/tile9.ogg
+#- type: !PartialOnly soundCollection #Monke start, old stepsound pls
+#  id: FootstepTile
+#  files: !Clear
+#  - /Audio/_Goobstation/Effects/Footsteps/tile1.ogg
+#  - /Audio/_Goobstation/Effects/Footsteps/tile2.ogg
+#  - /Audio/_Goobstation/Effects/Footsteps/tile3.ogg
+#  - /Audio/_Goobstation/Effects/Footsteps/tile4.ogg
+#  - /Audio/_Goobstation/Effects/Footsteps/tile5.ogg
+#  - /Audio/_Goobstation/Effects/Footsteps/tile6.ogg
+#  - /Audio/_Goobstation/Effects/Footsteps/tile7.ogg
+#  - /Audio/_Goobstation/Effects/Footsteps/tile8.ogg
+#  - /Audio/_Goobstation/Effects/Footsteps/tile9.ogg
 
-- type: !PartialOnly soundCollection
-  id: FootstepFloor
-  files: !Clear
-  - /Audio/_Goobstation/Effects/Footsteps/floor1.ogg
-  - /Audio/_Goobstation/Effects/Footsteps/floor2.ogg
-  - /Audio/_Goobstation/Effects/Footsteps/floor3.ogg
-  - /Audio/_Goobstation/Effects/Footsteps/floor4.ogg
-  - /Audio/_Goobstation/Effects/Footsteps/floor5.ogg
-  - /Audio/_Goobstation/Effects/Footsteps/floor6.ogg
-  - /Audio/_Goobstation/Effects/Footsteps/floor7.ogg
-  - /Audio/_Goobstation/Effects/Footsteps/floor8.ogg
-  - /Audio/_Goobstation/Effects/Footsteps/floor9.ogg
+#- type: !PartialOnly soundCollection
+#  id: FootstepFloor
+#  files: !Clear
+#  - /Audio/_Goobstation/Effects/Footsteps/floor1.ogg
+#  - /Audio/_Goobstation/Effects/Footsteps/floor2.ogg
+#  - /Audio/_Goobstation/Effects/Footsteps/floor3.ogg
+#  - /Audio/_Goobstation/Effects/Footsteps/floor4.ogg
+#  - /Audio/_Goobstation/Effects/Footsteps/floor5.ogg
+#  - /Audio/_Goobstation/Effects/Footsteps/floor6.ogg
+#  - /Audio/_Goobstation/Effects/Footsteps/floor7.ogg
+#  - /Audio/_Goobstation/Effects/Footsteps/floor8.ogg
+#  - /Audio/_Goobstation/Effects/Footsteps/floor9.ogg #Monke end
 
 - type: !PartialOnly soundCollection
   id: FootstepCatwalk
